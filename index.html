@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#17365b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="games.css">
+<title>Học từ vựng</title>
+</head>
+<body>
+<header><img src="icon-192.png" alt=""><div><h1>Học từ vựng</h1><small id="status">Đang mở dữ liệu…</small></div></header>
+<nav id="tabs" aria-label="Chức năng">
+<button data-page="words" class="active">Từ vựng</button>
+<button data-page="study">Luyện tập</button>
+<button data-page="quiz">Trắc nghiệm</button>
+<button data-page="games">Trò chơi</button>
+<button data-page="reading">Tập đọc</button>
+<button data-page="plan">Kế hoạch</button>
+<button data-page="backup">Dữ liệu</button>
+</nav>
+<main>
+<section id="words" class="page">
+<h2>Danh sách từ</h2>
+<div class="filters"><label>Ngôn ngữ<select id="langFilter"></select></label><label>Chủ đề<select id="topicFilter"></select></label></div>
+<label>Tìm kiếm<input id="search" type="search" placeholder="Từ hoặc nghĩa"></label>
+<button id="addWord" class="primary">＋ Thêm từ mới</button>
+<div id="editor" class="panel" hidden>
+<h3 id="editorTitle">Thêm từ</h3>
+<form id="wordForm">
+<label>Ngôn ngữ<select id="editLang" required></select></label>
+<label>Từ vựng<input id="editWord" required autocomplete="off"></label>
+<label>Hán tự / Kanji<input id="editHanzi"></label>
+<label>Âm đọc<input id="editReadings"></label>
+<label>Ý nghĩa tiếng Việt<textarea id="editMeaning" required rows="3"></textarea></label>
+<label>Câu ví dụ<textarea id="editExample" rows="2"></textarea></label>
+<label>Ý nghĩa câu<textarea id="editExampleMeaning" rows="2"></textarea></label>
+<label>Từ loại<select id="editType"><option>Danh từ</option><option>Động từ</option><option>Tính từ</option><option>Trạng từ</option><option>Cụm từ</option><option>Khác</option></select></label>
+<label>Chủ đề<input id="editTopic" list="topicNames"><datalist id="topicNames"></datalist></label>
+<div class="actions"><button class="primary" type="submit">Lưu từ</button><button type="button" id="cancelEdit">Hủy</button><button type="button" id="deleteWord" class="danger" hidden>Xóa</button></div>
+</form></div>
+<p id="wordCount" class="muted"></p><div id="wordList"></div>
+<button id="moreWords" hidden>Xem thêm</button>
+</section>
+<section id="study" class="page" hidden>
+<h2>Luyện tập</h2>
+<div class="filters"><label>Ngôn ngữ<select id="studyLang"></select></label><label>Chủ đề<select id="studyTopic"></select></label></div>
+<label>Chế độ<select id="studyMode"><option value="spaced">Lặp lại đến hạn</option><option value="all">Tất cả từ</option><option value="new">Chưa học</option><option value="wrong">Chưa thuộc</option></select></label>
+<div class="filters"><label>Từ STT<input id="fromStt" type="number" min="1" placeholder="1"></label><label>Đến STT<input id="toStt" type="number" min="1" placeholder="Cuối"></label></div>
+<button id="startStudy" class="primary">Bắt đầu</button>
+<div id="studyArea" hidden><p id="studyProgress" class="muted"></p><button id="flashCard" class="flash"></button>
+<div class="actions"><button id="studySpeak">🔊 Nghe từ</button><button id="flipCard">Lật thẻ</button></div>
+<div id="gradeButtons" class="actions" hidden><button id="gradeWrong" class="danger">Chưa thuộc</button><button id="gradeRight" class="success">Đã thuộc</button><button id="gradeRemember" class="purple">Nhớ được</button></div>
+</div></section>
+<section id="quiz" class="page" hidden><h2>Trắc nghiệm</h2>
+<div class="filters"><label>Ngôn ngữ<select id="quizLang"></select></label><label>Chủ đề<select id="quizTopic"></select></label></div>
+<button id="startQuiz" class="primary">Bắt đầu lượt mới</button><div id="quizArea" hidden>
+<p id="quizScore" class="muted"></p><div id="quizQuestion" class="flash"></div><button id="quizSpeak">🔊 Nghe từ</button><div id="answers"></div><p id="quizResult"></p><button id="nextQuiz" hidden>Câu tiếp</button>
+</div></section>
+<section id="games" class="page" hidden><h2>Trò chơi</h2>
+<div class="filters"><label>Ngôn ngữ<select id="gameLang"></select></label><label>Chủ đề<select id="gameTopic"></select></label></div>
+<label>Trò chơi<select id="gameMode"><option value="write">Viết lại</option><option value="fall">Từ vựng rơi</option><option value="simon">Simon</option></select></label>
+<label>Mức độ từ rơi<select id="gameSpeed"><option value="70">Dễ · 70 giây</option><option value="50">Vừa · 50 giây</option><option value="15">Khó · 15 giây</option></select></label>
+<button id="startGame" class="primary">Bắt đầu</button><button id="stopGame">Dừng</button>
+<div id="gameArea" class="gameArea" hidden><p id="gameScore"></p><div id="gameStage"><div id="gamePrompt" class="flash"></div></div>
+<div id="gameInputArea" hidden><label>Nhập đáp án<input id="gameInput" autocomplete="off" autocapitalize="off"></label><button id="checkGame" class="primary">Kiểm tra</button></div>
+<div id="gameAnswers"></div><p id="gameFeedback" role="status"></p><button id="replaySimon" hidden>Phát lại chuỗi</button></div>
+</section>
+<section id="reading" class="page" hidden><h2>Tập đọc</h2>
+<label>Ngôn ngữ<select id="readLang"></select></label>
+<label>Tên bài<input id="readTitle"></label><label>Nội dung<textarea id="readContent" rows="7"></textarea></label>
+<div class="actions"><button id="saveReading" class="primary">Lưu bài</button><button id="newReading">Bài mới</button><button id="deleteReading" class="danger" hidden>Xóa</button></div>
+<div id="readingList"></div><div class="panel"><h3>Bài đọc</h3><div id="readingDisplay" class="readingText"></div>
+<div class="actions"><button id="readAll">🔊 Đọc cả bài</button><button id="readSelection">Đọc phần bôi đen</button><button id="stopSpeech">Dừng đọc</button></div>
+<p id="lookup" class="muted">Chạm vào từ để nghe và tra trong danh sách.</p></div>
+</section>
+<section id="plan" class="page" hidden><h2>Kế hoạch học</h2>
+<label>Ngôn ngữ<select id="planLang"></select></label>
+<label>Phút mỗi ngày<input id="planMinutes" type="number" min="5" max="480" value="30"></label>
+<label>Ngày mục tiêu<input id="planDate" type="date"></label>
+<button id="savePlan" class="primary">Lưu kế hoạch</button><div id="planSummary" class="panel"></div>
+<h3>Ghi chú ngày</h3><input id="noteDate" type="date"><textarea id="noteText" rows="4"></textarea><button id="saveNote">Lưu ghi chú</button>
+</section>
+<section id="backup" class="page" hidden><h2>Dữ liệu</h2>
+<div class="panel"><h3>Nhập từ máy tính</h3><p>Chọn tệp vocab.db trong ứng dụng Tệp trên iPhone. Nhập sẽ thay dữ liệu đang dùng sau khi xác nhận.</p>
+<input id="importFile" type="file" accept=".db,.sqlite,.sqlite3,.json"></div>
+<div class="panel"><h3>Sao lưu</h3><p>Xuất thường xuyên ra Tệp hoặc iCloud Drive. Dữ liệu trong ứng dụng có thể mất nếu xóa dữ liệu trang web.</p>
+<div class="actions"><button id="exportDb" class="primary">Xuất vocab.db</button><button id="exportJson">Xuất JSON</button></div></div>
+<p id="dataInfo" class="muted"></p>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="sql-wasm.js"></script>
+<script src="app.js"></script>
+<script src="games.js"></script>
+</body></html>

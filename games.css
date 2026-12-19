@@ -1,0 +1,18 @@
+.gameArea{background:#f4d447;border:1px solid #c6a12c;border-radius:14px;padding:12px;margin:12px 0}
+.gameArea .flash{background:#fff2b6}
+#gameAnswers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+#gameAnswers button{min-height:48px;overflow-wrap:anywhere}
+#gameFeedback{font-size:20px;font-weight:700;border-radius:8px;padding:8px}
+#gameFeedback:empty{display:none}
+.gameGo{background:#e8d8ff;color:#56248c;animation:celebrate 1s ease-out}
+.gameNo{background:#ffe2df;color:#99232c}
+.signal{background:#ffad22!important;color:#18253b;box-shadow:0 0 12px #ff9a12}
+@keyframes celebrate{0%{box-shadow:0 0 0 5px #fff6a0}100%{box-shadow:0 0 15px 8px #eabfff00}}
+@media(prefers-reduced-motion:reduce){.gameGo{animation:none}}
+.gameArea{position:relative;overflow:hidden}
+.fallStage{height:155px;position:relative;border-bottom:2px solid #b48617}
+.fallStage .flash{position:absolute;top:0;left:0;margin:0;padding:12px}
+.burst{position:absolute;left:50%;top:42%;pointer-events:none;z-index:1}
+.burst i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--color);animation:burstOut 1.7s ease-out forwards;transform:rotate(var(--angle))}
+@keyframes burstOut{from{transform:rotate(var(--angle)) translateX(0);opacity:1}to{transform:rotate(var(--angle)) translateX(130px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.burst{display:none}}

@@ -1,0 +1,48 @@
+BẢN IPHONE – HỌC TỪ VỰNG
+
+1. Thử ngay bằng máy tính Windows
+Giải nén toàn bộ thư mục. Mở PowerShell trong thư mục iphone_vocab.
+Chạy bằng Python đã cài:
+    py -3 start_preview.py
+Nếu lệnh py không có, dùng:
+    python start_preview.py
+Giữ cửa sổ chạy. iPhone và máy tính cần cùng Wi-Fi.
+Mở Safari trên iPhone, nhập một địa chỉ http được in trong cửa sổ.
+Nếu không truy cập được, kiểm tra hai máy có cùng mạng và thử địa chỉ khác.
+Bản thử cần máy tính đang chạy. HTTP trên mạng nội bộ chưa hỗ trợ chế độ
+ứng dụng ngoại tuyến bằng service worker.
+
+2. Dùng độc lập trên iPhone
+Đưa các tệp trong thư mục này lên một dịch vụ lưu trữ web có HTTPS.
+Ví dụ GitHub Pages có thể phục vụ trang tĩnh. Tạo repository, tải các tệp
+lên thư mục gốc, vào Settings > Pages, chọn Deploy from a branch,
+chọn nhánh và /(root), rồi Save. Dùng địa chỉ HTTPS được GitHub cấp.
+Chỉ tải mã ứng dụng, biểu tượng và thư viện. Không tải vocab.db hoặc
+bản sao dữ liệu cá nhân lên repository công khai.
+Trên iPhone mở địa chỉ HTTPS bằng Safari, nhấn Chia sẻ > Thêm vào Màn hình chính.
+Mở một lần khi có mạng để tải các tệp dùng ngoại tuyến.
+
+3. Chuyển dữ liệu
+Đưa vocab.db từ Windows vào ứng dụng Tệp trên iPhone bằng phương thức bạn dùng.
+Trong ứng dụng chọn Dữ liệu > Nhập từ máy tính, rồi chọn tệp .db.
+Thao tác nhập thay thế dữ liệu đang dùng sau khi xác nhận.
+Để thêm từ, vào Từ vựng > Thêm từ mới, nhập từ và nghĩa rồi Lưu từ.
+Có thể sửa, xóa, tìm kiếm, lọc ngôn ngữ và chủ đề.
+Vào Dữ liệu > Xuất vocab.db để lưu bản sao về Tệp hoặc iCloud Drive.
+Sao lưu thường xuyên. iOS có thể xóa dữ liệu trang web khi thiếu dung lượng
+hoặc khi bạn xóa dữ liệu ứng dụng. Bản sao .db giúp chuyển về Windows.
+
+4. Học
+Luyện tập hỗ trợ lật thẻ, nghe, đánh giá và lịch ôn theo ngày.
+Trắc nghiệm chọn nghĩa và lưu kết quả. Tập đọc lưu bài, chạm từ để nghe
+và tra trong danh sách. Kế hoạch cho chọn ngôn ngữ, ngày mục tiêu và ghi chú.
+Mục Trò chơi có Viết lại, Từ vựng rơi và Simon.
+Giọng đọc dùng giọng có trên thiết bị, tùy ngôn ngữ và cài đặt iOS.
+
+5. Phạm vi
+Đây là bản giao diện web dành cho điện thoại. Ghi âm,
+in PDF và các tùy chọn riêng của Windows chưa được chuyển sang bản này.
+Các tệp test.cjs và start_preview.py chỉ phục vụ kiểm tra và chạy thử.
+Không cần cài Python trên iPhone.
+
+Thư viện SQLite: sql.js, giấy phép trong SQLJS-LICENSE.txt.
